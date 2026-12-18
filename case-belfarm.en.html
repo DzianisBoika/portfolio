@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="How Denis Boiko scoped the MVP, led the BelFarmManager rebuild and worked on the DelPro integration. Includes a synthetic shift example.">
+  <title>BelFarmManager: from Excel to daily farm work | Denis Boiko</title>
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="BelFarmManager: from Excel to daily farm work">
+  <meta property="og:description" content="How Denis Boiko scoped the MVP, led the BelFarmManager rebuild and worked on the DelPro integration. Includes a synthetic shift example.">
+  <meta property="og:locale" content="en_US">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="focus.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"BelFarmManager: from Excel to daily farm work","description":"How Denis Boiko scoped the MVP, led the BelFarmManager rebuild and worked on the DelPro integration. Includes a synthetic shift example.","inLanguage":"en","author":{"@type":"Person","name":"Denis Boiko","sameAs":["https://www.linkedin.com/in/denisboika/"]}}</script>
+  <script src="main.js"></script>
+ <link rel="canonical" href="https://dzianisboika.github.io/portfolio/case-belfarm.en.html">
+ <link rel="alternate" hreflang="ru" href="https://dzianisboika.github.io/portfolio/case-belfarm.html">
+ <link rel="alternate" hreflang="en" href="https://dzianisboika.github.io/portfolio/case-belfarm.en.html">
+ <link rel="alternate" hreflang="x-default" href="https://dzianisboika.github.io/portfolio/case-belfarm.html">
+ <meta property="og:url" content="https://dzianisboika.github.io/portfolio/case-belfarm.en.html">
+</head>
+<body id="top" class="casefile">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast">
+  <a class="brand" href="en.html" aria-label="Denis Boiko · Home"><svg viewBox="0 0 64 40" class="signature" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 1h16c11 0 20 7 20 19S28 39 17 39H1Zm10 9v20h5c6 0 11-3 11-10S22 10 16 10Zm19-9h19c8 0 13 3 13 10 0 5-2 7-5 9 4 1 6 4 6 8 0 7-5 11-14 11H30a24 24 0 0 0 7-8h11c3 0 5-1 5-4s-2-4-5-4h-8a21 21 0 0 0 0-7h7c3 0 5-1 5-4 0-2-2-3-5-3H37a24 24 0 0 0-7-8z"/></svg><span>Home</span></a>
+  <nav aria-label="Case study sections"><a href="#delivery">Decisions</a><a href="#shift">A farm shift</a><a href="#evidence">Validation</a></nav>
+  <div class="preferences">
+    <div class="languages" role="group" aria-label="Language">
+      <a lang="ru" hreflang="ru" href="case-belfarm.html" aria-label="Русский">RU</a><span aria-current="page">EN</span>
+    </div>
+    <button hidden id="theme" type="button" aria-label="Dark theme" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.7 14.4A9.1 9.1 0 0 1 9.6 3.3a9 9 0 1 0 11.1 11.1Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.2 2.2M17.6 17.6l2.2 2.2M4.2 19.8l2.2-2.2M17.6 6.4l2.2-2.2"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+ <section class="story-hero" aria-labelledby="story-title">
+  <div class="wrap story-opening">
+   <div class="story-intro">
+    <p class="eyebrow">BelFarmManager <span>/</span> Case study</p>
+    <h1 id="story-title">From Excel to daily farm work</h1>
+    <p class="story-deck">How we rebuilt a dairy farm platform: we started with animal imports, phased in DelPro and made protocols part of the team’s daily work.</p>
+    <p class="story-author">By <a href="en.html">Denis Boiko</a> <span>·</span> Technical Project Lead</p>
+    <dl class="story-role"><div><dt>My role</dt><dd>Technical Project Lead</dd></div></dl>
+   </div>
+   <figure class="shift-board" aria-labelledby="sample-title">
+ <div class="board-top"><strong>BelFarmManager</strong><span>DEMO DATA</span></div>
+ <div class="board-main">
+  <figcaption class="board-label">Sample shift list</figcaption>
+  <h2 id="sample-title">Vaccination</h2>
+  <div class="board-progress"><strong>1/2</strong><div><p>Animals completed</p><div class="board-track" aria-hidden="true"><i></i><i></i></div></div></div>
+  <table class="board-table" aria-label="Synthetic animals and task status">
+   <thead><tr><th scope="col">Animal</th><th scope="col">Status</th></tr></thead>
+   <tbody><tr><th scope="row">A-001</th><td><span class="board-status done">Complete</span></td></tr><tr><th scope="row">A-002</th><td><span class="board-status pending">Pending</span></td></tr></tbody>
+  </table>
+  <details><summary>After the second entry?<b aria-hidden="true"></b></summary><p>Progress goes to 2/2. Once both entries are recorded, the task closes and its reminder disappears.</p></details>
+ </div>
+</figure>
+  </div>
+ </section>
+ <div class="wrap story-toc"><p class="reference">In this case study</p><nav aria-label="Case study contents"><ul><li><a href="#delivery">Decisions</a></li><li><a href="#shift">A farm shift</a></li><li><a href="#evidence">Validation</a></li></ul></nav></div>
+
+ <section class="wrap story-section" id="delivery" aria-labelledby="delivery-title"><h2 id="delivery-title">Launch without waiting for every integration</h2>
+  <div class="story-columns">
+   <div class="story-brief">
+    <p class="story-point">Reporting software does not give a farm worker a shift list. Staff need to know what to do, which animals it applies to, and where to record the result.</p>
+    <p>I led the rebuild, scoped the MVP and coordinate delivery. I worked on the DelPro integration at three levels: the connector, API validation for incoming events, and the sync interface.</p>
+   </div>
+   <ol class="story-timeline">
+    <li><span class="reference story-index">01</span><div><h3>Import without waiting</h3><p>I chose Excel for the initial data load. The farm could start working with animal records without waiting for every connector.</p></div></li>
+    <li><span class="reference story-index">02</span><div><h3>Phase in DelPro</h3><p>We made the direct integration a separate stage. I worked on keeping queued delivery independent of new reads.</p></div></li>
+    <li><span class="reference story-index">03</span><div><h3>Protocols for the shift</h3><p>We built a routine for farm staff: assign a protocol to animals, see the next step, and record the result in the same place. Existing reporting software stays where the farm needs it.</p></div></li>
+   </ol>
+  </div>
+ </section>
+
+ <section class="story-system" id="delpro" aria-labelledby="system-title">
+  <div class="wrap system-layout">
+   <div class="system-copy">
+    <p class="eyebrow">DelPro <span>/</span> Engineering detail</p>
+    <h2 id="system-title">Separated reading from delivery</h2>
+    <p>A SQL outage prevents new reads. It should not hold back the records the connector has already collected. I changed queue processing and added a regression test for the failure.</p>
+   </div>
+   <figure class="queue-diagram">
+    <figcaption>Processing diagram <span>DelPro</span></figcaption>
+    <dl>
+     <div><dt>New records</dt><dd><span>SQL</span><span class="queue-line waiting" aria-hidden="true"></span><strong>Wait for the database to recover</strong></dd></div>
+     <div><dt>Already collected</dt><dd><span>Queue</span><span class="queue-line" aria-hidden="true"></span><strong>Send if the API is reachable</strong></dd></div>
+    </dl>
+   </figure>
+  </div>
+ </section>
+
+ <section class="wrap story-section" id="shift" aria-labelledby="shift-title"><h2 id="shift-title">What a regular shift looks like</h2>
+  <p class="story-point shift-lede">Vaccination is one example: a protocol sets out the work, and the list shows which animals still need attention.</p>
+  <ol class="shift-steps">
+   <li><span class="reference story-index">01</span><div><h3>Assign</h3><p>A specialist publishes a protocol and assigns it to eligible animals. The shift list shows which animals need the procedure.</p></div></li>
+   <li><span class="reference story-index">02</span><div><h3>Record</h3><p>After the procedure, the worker records the vaccination for that animal. The dose and batch are captured on confirmation.</p></div></li>
+   <li><span class="reference story-index">03</span><div><h3>Check what is left</h3><p>The list distinguishes finished work from animals still awaiting a record. The confirmed vaccination appears in the animal’s history.</p></div></li>
+  </ol>
+  <p class="reference shift-boundary">Recording a result in BelFarmManager does not imply automatic export to every reporting system.</p>
+ </section>
+ <section class="story-results" id="evidence" aria-labelledby="evidence-title">
+  <div class="wrap results-layout">
+   <div>
+    <p class="eyebrow">Rollout and validation</p>
+    <h2 id="evidence-title">What we verified</h2>
+   </div>
+   <dl class="story-evidence">
+    
+    <div><dt>Test-data scenarios</dt><dd>We tested vaccination assignment and recording, task completion after two entries, and delivery of queued data during a SQL outage. Frontend browser tests used a test API.</dd></div>
+    <div><dt>What still needs measuring</dt><dd>To measure impact, we would need comparable before-and-after data: time spent on one protocol, repeat entries and discrepancies in reports. We did not have those measurements.</dd></div>
+   </dl>
+  </div>
+ </section>
+</main>
+<footer class="story-footer" id="contact">
+ <div class="wrap">
+  <div class="inline"><h2>Next case: EmailMaker</h2><a href="case-emailmaker.en.html" class="action">Explore the UI library</a></div>
+  <div class="colophon"><a href="https://www.linkedin.com/in/denisboika/" rel="noopener noreferrer" target="_blank">Denis Boiko · LinkedIn</a><a href="#top">Back to top</a></div>
+ </div>
+</footer>
+</body>
+</html>

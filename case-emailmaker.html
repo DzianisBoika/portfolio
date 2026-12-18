@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Как Денис Бойко выпустил библиотеку компонентов на React и TypeScript для EmailMaker, провёл основной этап миграции Ant Design и координировал поставку.">
+  <title>EmailMaker: от общих компонентов к обновлению Ant Design | Денис Бойко</title>
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="EmailMaker: от общих компонентов к обновлению Ant Design">
+  <meta property="og:description" content="Как Денис Бойко выпустил библиотеку компонентов на React и TypeScript для EmailMaker, провёл основной этап миграции Ant Design и координировал поставку.">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="focus.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Как обновить редактор, не переписывая его","description":"Как Денис Бойко выпустил библиотеку компонентов на React и TypeScript для EmailMaker, провёл основной этап миграции Ant Design и координировал поставку.","inLanguage":"ru","author":{"@type":"Person","name":"Денис Бойко","sameAs":["https://www.linkedin.com/in/denisboika/"]},"about":[{"@type":"Thing","name":"Unisender EmailMaker"},{"@type":"Thing","name":"Ant Design"},{"@type":"Thing","name":"React component libraries"}]}</script>
+  <script src="main.js"></script>
+ <link rel="canonical" href="https://dzianisboika.github.io/portfolio/case-emailmaker.html">
+ <link rel="alternate" hreflang="ru" href="https://dzianisboika.github.io/portfolio/case-emailmaker.html">
+ <link rel="alternate" hreflang="en" href="https://dzianisboika.github.io/portfolio/case-emailmaker.en.html">
+ <link rel="alternate" hreflang="x-default" href="https://dzianisboika.github.io/portfolio/case-emailmaker.html">
+ <meta property="og:url" content="https://dzianisboika.github.io/portfolio/case-emailmaker.html">
+</head>
+<body id="top" class="casefile emailfile">
+<a class="skip" href="#main">К содержанию</a>
+<header class="wrap mast">
+  <a class="brand" href="index.html" aria-label="Денис Бойко · На главную"><svg viewBox="0 0 64 40" class="signature" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 1h16c11 0 20 7 20 19S28 39 17 39H1Zm10 9v20h5c6 0 11-3 11-10S22 10 16 10Zm19-9h19c8 0 13 3 13 10 0 5-2 7-5 9 4 1 6 4 6 8 0 7-5 11-14 11H30a24 24 0 0 0 7-8h11c3 0 5-1 5-4s-2-4-5-4h-8a21 21 0 0 0 0-7h7c3 0 5-1 5-4 0-2-2-3-5-3H37a24 24 0 0 0-7-8z"/></svg><span>На главную</span></a>
+  <nav aria-label="Разделы кейса"><a href="#architecture">Архитектура</a><a href="#migration">Миграция</a><a href="#release">Поставка</a></nav>
+  <div class="preferences">
+    <div class="languages" role="group" aria-label="Язык">
+      <span aria-current="page">RU</span><a lang="en" hreflang="en" href="case-emailmaker.en.html" aria-label="English">EN</a>
+    </div>
+    <button hidden id="theme" type="button" aria-label="Тёмная тема" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.7 14.4A9.1 9.1 0 0 1 9.6 3.3a9 9 0 1 0 11.1 11.1Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.2 2.2M17.6 17.6l2.2 2.2M4.2 19.8l2.2-2.2M17.6 6.4l2.2-2.2"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+ <section class="story-hero" aria-labelledby="story-title">
+  <div class="wrap story-opening">
+   <div class="story-intro">
+    <p class="eyebrow">Unisender <span>/</span> EmailMaker</p>
+    <h1 id="story-title">Как обновить редактор, не переписывая его</h1>
+    <p class="story-deck">Выделил общие компоненты визуального редактора писем в собственный пакет. Затем перевёл интерфейсы на эту библиотеку при обновлении Ant Design 5 → 6, параллельно координируя поставку новых функций.</p>
+    <p class="story-author">Автор: <a href="index.html">Денис Бойко</a> <span>·</span> Frontend Developer</p>
+   </div>
+   <figure class="email-specimen" aria-labelledby="email-specimen-title">
+    <figcaption class="board-top" id="email-specimen-title"><strong>UI kit</strong><span>REACT / TYPESCRIPT</span></figcaption>
+    <div class="specimen-core"><strong>UI</strong><p>Библиотека в версионируемом пакете</p></div>
+    <ol aria-label="Слои интерфейса">
+     <li><span class="specimen-node" aria-hidden="true"></span><strong>Экраны редактора</strong><span>React</span></li>
+     <li><span class="specimen-node" aria-hidden="true"></span><strong>Общие компоненты</strong><span>UI kit</span></li>
+     <li><span class="specimen-node" aria-hidden="true"></span><strong>Базовая библиотека</strong><span>Ant Design</span></li>
+    </ol>
+    <p class="specimen-note">Схема зависимостей · не снимок интерфейса</p>
+   </figure>
+  </div>
+ </section>
+ <div class="wrap story-toc"><p class="reference">В этом разборе</p><nav aria-label="Содержание кейса"><ul><li><a href="#architecture">Архитектура</a></li><li><a href="#migration">Миграция</a></li><li><a href="#release">Поставка</a></li></ul></nav></div>
+
+ <section class="wrap story-section" id="architecture" aria-labelledby="architecture-title">
+  <h2 id="architecture-title">Один вход для общих компонентов</h2>
+  <div class="story-columns">
+   <div class="story-brief">
+    <p class="story-point">Обновление UI-библиотеки могло затронуть сразу много экранов. Для приложения нужна была своя граница между кодом редактора и Ant Design.</p>
+    <p>Страницы использовали общие компоненты, а базовые настройки и переход на новую версию сосредоточились внутри пакета. Для команды библиотека стала понятной точкой входа: посмотреть примеры, переиспользовать компонент или добавить новый.</p>
+   </div>
+   <ol class="story-timeline"><li><span class="reference story-index">01</span><div><h3>Вынес общие компоненты</h3><p>Спроектировал библиотеку на React и TypeScript и выпустил её отдельным версионируемым пакетом для редактора писем.</p></div></li><li><span class="reference story-index">02</span><div><h3>Перевёл экраны на библиотеку</h3><p>В основном этапе перехода Ant Design 5 → 6 заменял прямые импорты общими компонентами. Добавил ограничение в ESLint, чтобы новые экраны не обходили библиотеку.</p></div></li><li><span class="reference story-index">03</span><div><h3>Проверял визуальные изменения</h3><p>Развивал примеры компонентов в Storybook и визуальные проверки в Chromatic, чтобы команда могла отдельно посмотреть, что изменилось до слияния.</p></div></li></ol>
+  </div>
+ </section>
+
+ <section class="story-system" id="migration" aria-labelledby="migration-title">
+  <div class="wrap system-layout">
+   <div class="system-copy">
+    <p class="eyebrow">Ant Design <span>/</span> 5 → 6</p>
+    <h2 id="migration-title">Переход закрепили в коде</h2>
+    <p>Недостаточно заменить импорты один раз. Новые изменения не должны возвращать старый способ работы. Поэтому прямые импорты проверял ESLint, а внешний вид компонентов — визуальные проверки Storybook и Chromatic.</p>
+   </div>
+   <figure class="queue-diagram">
+    <figcaption>Правила перехода <span>UI kit</span></figcaption>
+    <dl>
+     <div><dt>Проверка кода</dt><dd><span>ESLint</span><span class="queue-line" aria-hidden="true"></span><strong>Не возвращать прямые импорты</strong></dd></div>
+     <div><dt>Проверка внешнего вида</dt><dd><span>Storybook</span><span class="queue-line" aria-hidden="true"></span><strong>Просматривать изменения в Chromatic</strong></dd></div>
+    </dl>
+   </figure>
+  </div>
+ </section>
+
+ <section class="story-results" id="release" aria-labelledby="release-title">
+  <div class="wrap results-layout">
+   <div>
+    <p class="eyebrow">Код и координация</p>
+    <h2 id="release-title">Как вели поставку</h2>
+   </div>
+   <dl class="story-evidence">
+    <div><dt>Роль в команде</dt><dd>Пришёл как Frontend Developer. Со временем взял на себя планирование релизов и согласование критериев приёмки с разработчиками, дизайнерами и QA, продолжая работать в коде.</dd></div>
+    <div><dt>Что выпускали поэтапно</dt><dd>С командой согласовал этапы выпуска предпросмотра писем, совместного доступа и настройки прав. Эти изменения шли отдельными шагами, а не зависели от одной большой поставки.</dd></div>
+    <div><dt>Что подтверждает результат</dt><dd>Выпущен отдельный пакет компонентов; основной этап миграции защищён правилом импорта и визуальными проверками. Время, сэкономленное командой, отдельно не измерял.</dd></div>
+   </dl>
+  </div>
+ </section>
+</main>
+<footer class="story-footer" id="contact">
+ <div class="wrap">
+  <div class="inline"><h2>Ещё проекты</h2><a href="index.html#projects" class="action">Все проекты</a></div>
+  <div class="colophon"><a href="https://www.linkedin.com/in/denisboika/" rel="noopener noreferrer" target="_blank">Денис Бойко · LinkedIn</a><a href="#top">В начало</a></div>
+ </div>
+</footer>
+</body>
+</html>

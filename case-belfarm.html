@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Как Денис Бойко определил MVP, возглавил перезапуск BelFarmManager и доработал интеграцию DelPro. Разбор решений и демонстрационный сценарий смены.">
+  <title>BelFarmManager: от Excel до работы на ферме | Денис Бойко</title>
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="BelFarmManager: от Excel до работы на ферме">
+  <meta property="og:description" content="Как Денис Бойко определил MVP, возглавил перезапуск BelFarmManager и доработал интеграцию DelPro. Разбор решений и демонстрационный сценарий смены.">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="focus.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"BelFarmManager: от Excel до работы на ферме","description":"Как Денис Бойко определил MVP, возглавил перезапуск BelFarmManager и доработал интеграцию DelPro. Разбор решений и демонстрационный сценарий смены.","inLanguage":"ru","author":{"@type":"Person","name":"Денис Бойко","sameAs":["https://www.linkedin.com/in/denisboika/"]}}</script>
+  <script src="main.js"></script>
+ <link rel="canonical" href="https://dzianisboika.github.io/portfolio/case-belfarm.html">
+ <link rel="alternate" hreflang="ru" href="https://dzianisboika.github.io/portfolio/case-belfarm.html">
+ <link rel="alternate" hreflang="en" href="https://dzianisboika.github.io/portfolio/case-belfarm.en.html">
+ <link rel="alternate" hreflang="x-default" href="https://dzianisboika.github.io/portfolio/case-belfarm.html">
+ <meta property="og:url" content="https://dzianisboika.github.io/portfolio/case-belfarm.html">
+</head>
+<body id="top" class="casefile">
+<a class="skip" href="#main">К содержанию</a>
+<header class="wrap mast">
+  <a class="brand" href="index.html" aria-label="Денис Бойко · На главную"><svg viewBox="0 0 64 40" class="signature" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 1h16c11 0 20 7 20 19S28 39 17 39H1Zm10 9v20h5c6 0 11-3 11-10S22 10 16 10Zm19-9h19c8 0 13 3 13 10 0 5-2 7-5 9 4 1 6 4 6 8 0 7-5 11-14 11H30a24 24 0 0 0 7-8h11c3 0 5-1 5-4s-2-4-5-4h-8a21 21 0 0 0 0-7h7c3 0 5-1 5-4 0-2-2-3-5-3H37a24 24 0 0 0-7-8z"/></svg><span>На главную</span></a>
+  <nav aria-label="Разделы кейса"><a href="#delivery">Решения</a><a href="#shift">Смена на ферме</a><a href="#evidence">Проверки</a></nav>
+  <div class="preferences">
+    <div class="languages" role="group" aria-label="Язык">
+      <span aria-current="page">RU</span><a lang="en" hreflang="en" href="case-belfarm.en.html" aria-label="English">EN</a>
+    </div>
+    <button hidden id="theme" type="button" aria-label="Тёмная тема" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.7 14.4A9.1 9.1 0 0 1 9.6 3.3a9 9 0 1 0 11.1 11.1Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.2 2.2M17.6 17.6l2.2 2.2M4.2 19.8l2.2-2.2M17.6 6.4l2.2-2.2"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+ <section class="story-hero" aria-labelledby="story-title">
+  <div class="wrap story-opening">
+   <div class="story-intro">
+    <p class="eyebrow">BelFarmManager <span>/</span> Разбор проекта</p>
+    <h1 id="story-title">От Excel до работы на ферме</h1>
+    <p class="story-deck">Как мы перезапустили платформу для молочных хозяйств: начали с импорта животных, поэтапно подключили DelPro и сделали схемы частью ежедневной работы сотрудников.</p>
+    <p class="story-author">Автор: <a href="index.html">Денис Бойко</a> <span>·</span> Technical Project Lead</p>
+    <dl class="story-role"><div><dt>Моя роль</dt><dd>Technical Project Lead</dd></div></dl>
+   </div>
+   <figure class="shift-board" aria-labelledby="sample-title">
+ <div class="board-top"><strong>BelFarmManager</strong><span>УЧЕБНЫЕ ДАННЫЕ</span></div>
+ <div class="board-main">
+  <figcaption class="board-label">Пример рабочего списка</figcaption>
+  <h2 id="sample-title">Вакцинация</h2>
+  <div class="board-progress"><strong>1/2</strong><div><p>Животных обработано</p><div class="board-track" aria-hidden="true"><i></i><i></i></div></div></div>
+  <table class="board-table" aria-label="Демонстрационные животные и статус">
+   <thead><tr><th scope="col">Животное</th><th scope="col">Статус</th></tr></thead>
+   <tbody><tr><th scope="row">A-001</th><td><span class="board-status done">Выполнено</span></td></tr><tr><th scope="row">A-002</th><td><span class="board-status pending">Ожидает</span></td></tr></tbody>
+  </table>
+  <details><summary>Что после второй отметки?<b aria-hidden="true"></b></summary><p>Прогресс становится 2/2. Когда обе отметки сохранены, задача закрывается, а напоминание исчезает.</p></details>
+ </div>
+</figure>
+  </div>
+ </section>
+ <div class="wrap story-toc"><p class="reference">В этом разборе</p><nav aria-label="Содержание кейса"><ul><li><a href="#delivery">Решения</a></li><li><a href="#shift">Смена на ферме</a></li><li><a href="#evidence">Проверки</a></li></ul></nav></div>
+
+ <section class="wrap story-section" id="delivery" aria-labelledby="delivery-title"><h2 id="delivery-title">Запустить первое хозяйство, не дожидаясь всех интеграций</h2>
+  <div class="story-columns">
+   <div class="story-brief">
+    <p class="story-point">Программы для отчётности не заменяют рабочий список на смену. Сотруднику нужно знать, что сделать и по каким животным, а после работы сохранить результат.</p>
+    <p>Я возглавил перезапуск, определил объём MVP и координирую выпуск. По DelPro работал на трёх уровнях: коннектор, проверка входящих событий в API и интерфейс синхронизации.</p>
+   </div>
+   <ol class="story-timeline">
+    <li><span class="reference story-index">01</span><div><h3>Импорт вместо ожидания</h3><p>Для первой версии выбрал загрузку исходных данных из Excel. Хозяйство могло начать работу с карточками животных, не дожидаясь готовности всех коннекторов.</p></div></li>
+    <li><span class="reference story-index">02</span><div><h3>DelPro поэтапно</h3><p>Выделили прямой обмен в отдельный этап. Я разделил чтение новых записей и доставку уже накопленных данных.</p></div></li>
+    <li><span class="reference story-index">03</span><div><h3>Схемы для смены</h3><p>Сделали рабочий маршрут для сотрудников: назначить схему животным, видеть следующий шаг и фиксировать результат там же. Отчётные программы остаются там, где их требует хозяйство.</p></div></li>
+   </ol>
+  </div>
+ </section>
+
+ <section class="story-system" id="delpro" aria-labelledby="system-title">
+  <div class="wrap system-layout">
+   <div class="system-copy">
+    <p class="eyebrow">DelPro <span>/</span> Инженерный разбор</p>
+    <h2 id="system-title">Разделил чтение и доставку</h2>
+    <p>При сбое SQL новые данные не прочитать. Но это не повод удерживать те, что коннектор уже собрал. Изменил обработку очереди и добавил регрессионный тест на этот сбой.</p>
+   </div>
+   <figure class="queue-diagram">
+    <figcaption>Схема обработки <span>DelPro</span></figcaption>
+    <dl>
+     <div><dt>Новые записи</dt><dd><span>SQL</span><span class="queue-line waiting" aria-hidden="true"></span><strong>Ждут восстановления базы</strong></dd></div>
+     <div><dt>Уже собранные</dt><dd><span>Очередь</span><span class="queue-line" aria-hidden="true"></span><strong>Уходят, если API доступен</strong></dd></div>
+    </dl>
+   </figure>
+  </div>
+ </section>
+
+ <section class="wrap story-section" id="shift" aria-labelledby="shift-title"><h2 id="shift-title">Как это выглядит в обычную смену</h2>
+  <p class="story-point shift-lede">На примере вакцинации: схема задаёт порядок работы, а отметки показывают, по каким животным работа уже сделана.</p>
+  <ol class="shift-steps">
+   <li><span class="reference story-index">01</span><div><h3>Назначить</h3><p>Специалист публикует схему и назначает её подходящим животным. В списке на смену видно, кому предстоит процедура.</p></div></li>
+   <li><span class="reference story-index">02</span><div><h3>Отметить</h3><p>После процедуры сотрудник сохраняет факт вакцинации по животному. Доза и партия фиксируются при подтверждении.</p></div></li>
+   <li><span class="reference story-index">03</span><div><h3>Проверить оставшееся</h3><p>Прогресс показывает, кого уже обработали, а по кому ещё нужна отметка. Завершённый факт остаётся в истории животного.</p></div></li>
+  </ol>
+  <p class="reference shift-boundary">Запись внутри BelFarmManager не означает автоматическую передачу во все программы отчётности.</p>
+ </section>
+ <section class="story-results" id="evidence" aria-labelledby="evidence-title">
+  <div class="wrap results-layout">
+   <div>
+    <p class="eyebrow">Внедрение и проверки</p>
+    <h2 id="evidence-title">Что подтверждено</h2>
+   </div>
+   <dl class="story-evidence">
+    
+    <div><dt>Сценарии на тестовых данных</dt><dd>Проверяли назначение вакцинации и запись факта, завершение задачи после двух отметок и отправку накопленных данных при сбое SQL. Браузерные проверки фронтенда использовали тестовый API.</dd></div>
+    <div><dt>Что ещё измерить</dt><dd>Для оценки эффекта нужны сопоставимые замеры до и после внедрения: время работы по одной схеме, число повторных вводов и расхождения в отчётах. Таких замеров не было.</dd></div>
+   </dl>
+  </div>
+ </section>
+</main>
+<footer class="story-footer" id="contact">
+ <div class="wrap">
+  <div class="inline"><h2>Дальше: EmailMaker</h2><a href="case-emailmaker.html" class="action">Как устроили UI-библиотеку</a></div>
+  <div class="colophon"><a href="https://www.linkedin.com/in/denisboika/" rel="noopener noreferrer" target="_blank">Денис Бойко · LinkedIn</a><a href="#top">В начало</a></div>
+ </div>
+</footer>
+</body>
+</html>

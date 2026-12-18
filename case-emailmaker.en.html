@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="How Denis Boiko shipped a React and TypeScript component library for EmailMaker, led the main phase of the Ant Design migration, and coordinated delivery.">
+  <title>EmailMaker: from shared components to an Ant Design upgrade | Denis Boiko</title>
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="EmailMaker: from shared components to an Ant Design upgrade">
+  <meta property="og:description" content="How Denis Boiko shipped a React and TypeScript component library for EmailMaker, led the main phase of the Ant Design migration, and coordinated delivery.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="focus.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to upgrade an editor without rewriting it","description":"How Denis Boiko shipped a React and TypeScript component library for EmailMaker, led the main phase of the Ant Design migration, and coordinated delivery.","inLanguage":"en","author":{"@type":"Person","name":"Denis Boiko","sameAs":["https://www.linkedin.com/in/denisboika/"]},"about":[{"@type":"Thing","name":"Unisender EmailMaker"},{"@type":"Thing","name":"Ant Design"},{"@type":"Thing","name":"React component libraries"}]}</script>
+  <script src="main.js"></script>
+ <link rel="canonical" href="https://dzianisboika.github.io/portfolio/case-emailmaker.en.html">
+ <link rel="alternate" hreflang="ru" href="https://dzianisboika.github.io/portfolio/case-emailmaker.html">
+ <link rel="alternate" hreflang="en" href="https://dzianisboika.github.io/portfolio/case-emailmaker.en.html">
+ <link rel="alternate" hreflang="x-default" href="https://dzianisboika.github.io/portfolio/case-emailmaker.html">
+ <meta property="og:url" content="https://dzianisboika.github.io/portfolio/case-emailmaker.en.html">
+</head>
+<body id="top" class="casefile emailfile">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast">
+  <a class="brand" href="en.html" aria-label="Denis Boiko · Home"><svg viewBox="0 0 64 40" class="signature" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 1h16c11 0 20 7 20 19S28 39 17 39H1Zm10 9v20h5c6 0 11-3 11-10S22 10 16 10Zm19-9h19c8 0 13 3 13 10 0 5-2 7-5 9 4 1 6 4 6 8 0 7-5 11-14 11H30a24 24 0 0 0 7-8h11c3 0 5-1 5-4s-2-4-5-4h-8a21 21 0 0 0 0-7h7c3 0 5-1 5-4 0-2-2-3-5-3H37a24 24 0 0 0-7-8z"/></svg><span>Home</span></a>
+  <nav aria-label="Case study sections"><a href="#architecture">Architecture</a><a href="#migration">Migration</a><a href="#release">Delivery</a></nav>
+  <div class="preferences">
+    <div class="languages" role="group" aria-label="Language">
+      <a lang="ru" hreflang="ru" href="case-emailmaker.html" aria-label="Русский">RU</a><span aria-current="page">EN</span>
+    </div>
+    <button hidden id="theme" type="button" aria-label="Dark theme" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.7 14.4A9.1 9.1 0 0 1 9.6 3.3a9 9 0 1 0 11.1 11.1Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.2 2.2M17.6 17.6l2.2 2.2M4.2 19.8l2.2-2.2M17.6 6.4l2.2-2.2"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+ <section class="story-hero" aria-labelledby="story-title">
+  <div class="wrap story-opening">
+   <div class="story-intro">
+    <p class="eyebrow">Unisender <span>/</span> EmailMaker</p>
+    <h1 id="story-title">How to upgrade an editor without rewriting it</h1>
+    <p class="story-deck">I extracted the visual email editor’s shared components into a dedicated package. I migrated screens to that library during the Ant Design 5-to-6 upgrade while coordinating delivery of new features.</p>
+    <p class="story-author">By <a href="en.html">Denis Boiko</a> <span>·</span> Frontend Developer</p>
+   </div>
+   <figure class="email-specimen" aria-labelledby="email-specimen-title">
+    <figcaption class="board-top" id="email-specimen-title"><strong>UI kit</strong><span>REACT / TYPESCRIPT</span></figcaption>
+    <div class="specimen-core"><strong>UI</strong><p>Component library in a versioned package</p></div>
+    <ol aria-label="Interface layers">
+     <li><span class="specimen-node" aria-hidden="true"></span><strong>Editor screens</strong><span>React</span></li>
+     <li><span class="specimen-node" aria-hidden="true"></span><strong>Shared components</strong><span>UI kit</span></li>
+     <li><span class="specimen-node" aria-hidden="true"></span><strong>Underlying library</strong><span>Ant Design</span></li>
+    </ol>
+    <p class="specimen-note">Dependency diagram · not a screenshot</p>
+   </figure>
+  </div>
+ </section>
+ <div class="wrap story-toc"><p class="reference">In this case study</p><nav aria-label="Case study contents"><ul><li><a href="#architecture">Architecture</a></li><li><a href="#migration">Migration</a></li><li><a href="#release">Delivery</a></li></ul></nav></div>
+
+ <section class="wrap story-section" id="architecture" aria-labelledby="architecture-title">
+  <h2 id="architecture-title">One entry point for shared components</h2>
+  <div class="story-columns">
+   <div class="story-brief">
+    <p class="story-point">Updating the UI library could affect many screens at once. The editor needed a clear boundary between its own code and Ant Design.</p>
+    <p>Screens consumed shared components, while base configuration and the version upgrade stayed within the package. The library gave the team one place to look up examples, reuse a component or add a new one.</p>
+   </div>
+   <ol class="story-timeline"><li><span class="reference story-index">01</span><div><h3>Extract shared components</h3><p>I designed a React and TypeScript library and shipped it as a versioned package for the email editor.</p></div></li><li><span class="reference story-index">02</span><div><h3>Migrate screens to the library</h3><p>During the main phase of the Ant Design 5-to-6 upgrade, I replaced direct imports with shared components. I added an ESLint restriction to keep new screens from bypassing the library.</p></div></li><li><span class="reference story-index">03</span><div><h3>Check visual changes</h3><p>I maintained Storybook examples and Chromatic visual checks so the team could review component changes before merging them.</p></div></li></ol>
+  </div>
+ </section>
+
+ <section class="story-system" id="migration" aria-labelledby="migration-title">
+  <div class="wrap system-layout">
+   <div class="system-copy">
+    <p class="eyebrow">Ant Design <span>/</span> 5 → 6</p>
+    <h2 id="migration-title">We enforced the migration in code</h2>
+    <p>Replacing imports once was not enough: new changes could undo the migration. ESLint checked direct imports, while Storybook and Chromatic let the team review visual changes.</p>
+   </div>
+   <figure class="queue-diagram">
+    <figcaption>Migration rules <span>UI kit</span></figcaption>
+    <dl>
+     <div><dt>Code check</dt><dd><span>ESLint</span><span class="queue-line" aria-hidden="true"></span><strong>Prevent direct imports from returning</strong></dd></div>
+     <div><dt>Visual check</dt><dd><span>Storybook</span><span class="queue-line" aria-hidden="true"></span><strong>Review changes in Chromatic</strong></dd></div>
+    </dl>
+   </figure>
+  </div>
+ </section>
+
+ <section class="story-results" id="release" aria-labelledby="release-title">
+  <div class="wrap results-layout">
+   <div>
+    <p class="eyebrow">Engineering and coordination</p>
+    <h2 id="release-title">How we coordinated delivery</h2>
+   </div>
+   <dl class="story-evidence">
+    <div><dt>My role on the team</dt><dd>I joined as a Frontend Developer. Over time I took on release planning and agreed on acceptance criteria with engineering, design and QA, while continuing to write code.</dd></div>
+    <div><dt>What we staged</dt><dd>With the team, I agreed on stages for releasing email preview, sharing and permission settings. We moved those changes forward in steps rather than relying on one large release.</dd></div>
+    <div><dt>What the work demonstrates</dt><dd>The work produced a package of reusable components. An import rule and visual checks backed the main phase of the migration. I did not separately measure time saved by the team.</dd></div>
+   </dl>
+  </div>
+ </section>
+</main>
+<footer class="story-footer" id="contact">
+ <div class="wrap">
+  <div class="inline"><h2>More work</h2><a href="en.html#projects" class="action">All projects</a></div>
+  <div class="colophon"><a href="https://www.linkedin.com/in/denisboika/" rel="noopener noreferrer" target="_blank">Denis Boiko · LinkedIn</a><a href="#top">Back to top</a></div>
+ </div>
+</footer>
+</body>
+</html>
